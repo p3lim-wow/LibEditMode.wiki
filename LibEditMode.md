@@ -19,7 +19,7 @@ The `default` table must contain the following entries:
 Register extra settings that will be displayed in a dialog attached to the frame in the Edit Mode.
 
 * `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default)
-* `settings`: table containing [SettingObject](ObjectTypes#settingobject) entries _(table, number indexed)_
+* `settings`: table containing [SettingObject](Types#settingobject) entries _(table, number indexed)_
 
 ***
 
@@ -28,7 +28,7 @@ Register extra settings that will be displayed in a dialog attached to the frame
 Register extra buttons that will be displayed in a dialog attached to the frame in the Edit Mode.
 
 * `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default)
-* `data`: table containing [ButtonObject](ObjectTypes#buttonobject) entries _(table, number indexed)_
+* `data`: table containing [ButtonObject](Types#buttonobject) entries _(table, number indexed)_
 
 ***
 
@@ -89,7 +89,7 @@ Returns the settings table defined for the registered frame.
 
 Returns:
 
-* `settings`: table containing [SettingObject](ObjectTypes#settingobject) entries _(table)_
+* `settings`: table containing [SettingObject](Types#settingobject) entries _(table)_
 
 ***
 
@@ -101,13 +101,7 @@ Returns the buttons table defined for the registered frame.
 
 Returns:
 
-* `data`: table containing [ButtonObject](ObjectTypes#buttonobject) entries _(table)_
-
-***
-
-### LibEditMode.SettingType
-
-Convenient shorthand for `Enum.EditModeSettingDisplayType`.
+* `data`: table containing [ButtonObject](Types#buttonobject) entries _(table)_
 
 ***
 
