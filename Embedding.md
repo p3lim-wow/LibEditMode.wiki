@@ -34,6 +34,7 @@ Here's an example TOC file:
 ## Interface: 100000
 ## Title: MyAddOn
 
+libs\LibStub\LibStub.lua
 libs\LibDropDown\embed.xml
 libs\LibEditMode\embed.xml
 
