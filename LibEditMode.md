@@ -1,36 +1,107 @@
 ### LibEditMode:AddFrame(_frame, callback, default_)
 
-TODO: docs
+Register a frame to be controlled by the Edit Mode.
+
+* `frame`: frame widget to be controlled
+* `callback`: callback that triggers whenever the frame has been repositioned
+* `default`: table containing the default position of the frame
+
+The `default` table must contain the following entries:
+
+* `point`: relative anchor point, e.g. `"CENTER"` _(string)_
+* `x`: horizontal offset from the anchor point _(number)_
+* `y`: vertical offset from the anchor point _(number)_
 
 ***
 
 ### LibEditMode:AddFrameSettings(_frame, settings_)
 
-TODO: docs
+Register extra settings that will be displayed in a dialog attached to the frame in the Edit Mode.
+
+* `frame`: frame widget already registered with [AddFrame](#addframe)
+* `settings`: table containing [SettingObject](settingobject) entries _(table, number indexed)_
 
 ***
 
 ### LibEditMode:AddFrameSettingsButton(_frame, data_)
 
-TODO: docs
+Register extra buttons that will be displayed in a dialog attached to the frame in the Edit Mode.
+
+* `frame`: frame widget already registered with [AddFrame](#addframe)
+* `data`: table containing [ButtonObject](buttonobject) entries _(table, number indexed)_
 
 ***
 
 ### LibEditMode:RegisterCallback(_event, callback_)
 
-TODO: docs
+Register extra callbacks whenever an event within the Edit Mode triggers.
+
+* `event`: event name _(string)_
+* `callback`: function that will be triggered with the event _(function)_
+
+Possible events:
+
+* `enter`: triggered when the Edit Mode is entered
+* `exit`: triggered when the Edit Mode is exited
+* `layout`: triggered when the Edit Mode layout is changed (which also occurs at login)
 
 ***
 
 ### LibEditMode:GetActiveLayoutName()
 
-TODO: docs
+Returns the active Edit Mode layout name.
 
 ***
 
 ### LibEditMode:IsInEditMode()
 
-TODO: docs
+Returns whether the Edit Mode is currently active.
+
+***
+
+### LibEditMode:TriggerCallback(_frame[, ...]_)
+
+Internal method used to trigger callbacks for registered frames.  
+Not to be confused with the callbacks registered with [RegisterCallback](#registercallback).
+
+* `frame`: registered frame to trigger callbacks for
+* `...`: variable arguments passed to the internal callback logic
+
+***
+
+### LibEditMode:GetFrameDefaultPosition(_frame_)
+
+Returns the default position table registered with the frame.
+
+* `frame`: registered frame to return positions for
+
+Returns:
+
+* `defaultPosition`: table registered with the frame in [AddFrame](#addframe) _(table)_
+
+***
+
+### LibEditMode:GetFrameSettings(_frame_)
+
+Returns the settings table defined for the registered frame.
+
+* `frame`: registered frame to return settings table for
+
+Returns:
+
+* `settings`: table containing [SettingObject](#settingobject) entries _(table)_
+
+***
+
+### LibEditMode:GetFrameButtons(_frame_)
+
+Returns the buttons table defined for the registered frame.
+
+* `frame`: registered frame to return buttons table for
+
+Returns:
+
+* `data`: table containing [ButtonObject](#buttonobject) entries _(table)_
 
 ***
 
@@ -40,48 +111,36 @@ Convenient shorthand for `Enum.EditModeSettingDisplayType`.
 
 ***
 
-### LibEditMode:TriggerCallback(_frame[, ...]_)
+### LibEditMode:CreatePool(_kind, creationFunc[, resetterFunc_])
 
-TODO: docs
+Internal method for creating a pool.  
+It's functionally equivalent to SharedXML/Pools.lua's `ObjectPoolMixin`, except `Acquire` can pass a parent frame.
 
-***
-
-### LibEditMode:GetFrameDefaultPosition(_frame_)
-
-TODO: docs
-
-***
-
-### LibEditMode:GetFrameSettings(_frame_)
-
-TODO: docs
-
-***
-
-### LibEditMode:GetFrameButtons(_frame_)
-
-TODO: docs
-
-***
-
-### LibEditMode:CreatePool(_kind, creationFunc, resetterFunc_)
-
-TODO: docs
+* `kind`: unique identifier _(string|number)_
+* `creationFunc`: function that will be called when a new object is acquired.
+* `resetterFunc`: optional function that will be called when an object is released.
 
 ***
 
 ### LibEditMode:GetPool(_kind_)
 
-TODO: docs
+Internal method for retreiving a registered pool.
+
+* `kind`: pool identifier _(string|number)_
+
+Returns:
+
+* `pool`: object representing the pool, inheriting all methods of SharedXML/Pools.lua's `ObjectPoolMixin`.
 
 ***
 
 ### LibEditMode:ReleaseAllPools()
 
-TODO: docs
+Internal method for releasing all objects in all pools. Calls `resetterFunc` on each object.
 
 ***
 
 ### LibEditMode:CreateDialog()
 
-TODO: docs
+Internal method used to initialize the dialog frame.  
+Replicates the look of the EditModeSystemSettingsDialog template without re-using tainted logic.
