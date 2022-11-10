@@ -59,16 +59,6 @@ Returns whether the Edit Mode is currently active.
 
 ***
 
-### LibEditMode:TriggerCallback(_frame[, ...]_)
-
-Internal method used to trigger callbacks for registered frames.  
-Not to be confused with the callbacks registered with [RegisterCallback](#libeditmoderegistercallbackevent-callback).
-
-* `frame`: registered frame to trigger callbacks for
-* `...`: variable arguments passed to the internal callback logic
-
-***
-
 ### LibEditMode:GetFrameDefaultPosition(_frame_)
 
 Returns the default position table registered with the frame.
@@ -78,63 +68,3 @@ Returns the default position table registered with the frame.
 Returns:
 
 * `defaultPosition`: table registered with the frame in [AddFrame](#libeditmodeaddframeframe-callback-default) _(table)_
-
-***
-
-### LibEditMode:GetFrameSettings(_frame_)
-
-Returns the settings table defined for the registered frame.
-
-* `frame`: registered frame to return settings table for
-
-Returns:
-
-* `settings`: table containing [SettingObject](Types#settingobject) entries _(table)_
-
-***
-
-### LibEditMode:GetFrameButtons(_frame_)
-
-Returns the buttons table defined for the registered frame.
-
-* `frame`: registered frame to return buttons table for
-
-Returns:
-
-* `data`: table containing [ButtonObject](Types#buttonobject) entries _(table)_
-
-***
-
-### LibEditMode:CreatePool(_kind, creationFunc[, resetterFunc_])
-
-Internal method for creating a pool.  
-It's functionally equivalent to SharedXML/Pools.lua's `ObjectPoolMixin`, except `Acquire` can pass a parent frame.
-
-* `kind`: unique identifier _(string|number)_
-* `creationFunc`: function that will be called when a new object is acquired.
-* `resetterFunc`: optional function that will be called when an object is released.
-
-***
-
-### LibEditMode:GetPool(_kind_)
-
-Internal method for retreiving a registered pool.
-
-* `kind`: pool identifier _(string|number)_
-
-Returns:
-
-* `pool`: object representing the pool, inheriting all methods of SharedXML/Pools.lua's `ObjectPoolMixin`.
-
-***
-
-### LibEditMode:ReleaseAllPools()
-
-Internal method for releasing all objects in all pools. Calls `resetterFunc` on each object.
-
-***
-
-### LibEditMode:CreateDialog()
-
-Internal method used to initialize the dialog frame.  
-Replicates the look of the EditModeSystemSettingsDialog template without re-using tainted logic.
