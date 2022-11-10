@@ -18,7 +18,7 @@ The `default` table must contain the following entries:
 
 Register extra settings that will be displayed in a dialog attached to the frame in the Edit Mode.
 
-* `frame`: frame widget already registered with [AddFrame](#addframe)
+* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default)
 * `settings`: table containing [SettingObject](settingobject) entries _(table, number indexed)_
 
 ***
@@ -27,7 +27,7 @@ Register extra settings that will be displayed in a dialog attached to the frame
 
 Register extra buttons that will be displayed in a dialog attached to the frame in the Edit Mode.
 
-* `frame`: frame widget already registered with [AddFrame](#addframe)
+* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default)
 * `data`: table containing [ButtonObject](buttonobject) entries _(table, number indexed)_
 
 ***
@@ -62,7 +62,7 @@ Returns whether the Edit Mode is currently active.
 ### LibEditMode:TriggerCallback(_frame[, ...]_)
 
 Internal method used to trigger callbacks for registered frames.  
-Not to be confused with the callbacks registered with [RegisterCallback](#registercallback).
+Not to be confused with the callbacks registered with [RegisterCallback](#libeditmoderegistercallbackevent-callback).
 
 * `frame`: registered frame to trigger callbacks for
 * `...`: variable arguments passed to the internal callback logic
@@ -77,7 +77,7 @@ Returns the default position table registered with the frame.
 
 Returns:
 
-* `defaultPosition`: table registered with the frame in [AddFrame](#addframe) _(table)_
+* `defaultPosition`: table registered with the frame in [AddFrame](#libeditmodeaddframeframe-callback-default) _(table)_
 
 ***
 
