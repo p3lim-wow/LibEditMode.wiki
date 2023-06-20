@@ -50,7 +50,7 @@ end)
 
 #### Adding extra settings for a button:
 ```Lua
-LEM:AddFrameSettings({
+LEM:AddFrameSettings(button, {
 	{
 		name = 'Button scale',
 		kind = LEM.SettingType.Slider,
