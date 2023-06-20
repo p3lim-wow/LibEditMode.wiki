@@ -1,15 +1,12 @@
-Please browse the pages in the section to the right to see the available API.
+Please browse the pages in the section to the right to see the available API, most of it is covered [here](LibEditMode)
+
+<!--A test implementation can be found in [/tests/button.lua](https://github.com/p3lim-wow/LibEditMode/blob/master/tests/button.lua).-->
 
 ### Embedding
 
 Please see the [embedding](https://github.com/p3lim-wow/LibEditMode/wiki/Embedding) page on how to include this library with your addon.
 
 [LibDropDown](https://github.com/p3lim-wow/LibDropDown) is a required dependency, along with LibStub, which should be included when embedding, and is detailed on the embedding page.
-
-### Sections:
-- [LibEditMode](LibEditMode)
-
-<!--A test implementation can be found in [/tests/button.lua](https://github.com/p3lim-wow/LibEditMode/blob/master/tests/button.lua).-->
 
 #### Example with a button:
 ```Lua
