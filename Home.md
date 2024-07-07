@@ -4,9 +4,7 @@ Please browse the pages in the section to the right to see the available API, mo
 
 ### Embedding
 
-Please see the [embedding](https://github.com/p3lim-wow/LibEditMode/wiki/Embedding) page on how to include this library with your addon.
-
-[LibDropDown](https://github.com/p3lim-wow/LibDropDown) is a required dependency, along with LibStub, which should be included when embedding, and is detailed on the embedding page.
+Please see the [embedding](https://github.com/p3lim-wow/LibEditMode/wiki/Embedding) page on how to include this library (and its dependencies) with your addon.
 
 #### Example with a button:
 ```Lua
@@ -16,17 +14,18 @@ local texture = button:CreateTexture()
 texture:SetAllPoints()
 texture:SetColorTexture(0, 0, 1)
 
+local defaultPosition = {
+	point = 'CENTER',
+	x = 0,
+	y = 0,
+}
+
 local function onPositionChanged(frame, layoutName, point, x, y)
 	-- from here you can save the position into a savedvariable
 	MyButtonDB[layoutName].point = point
 	MyButtonDB[layoutName].x = x
 	MyButtonDB[layoutName].y = y
 end
-local defaultPosition = {
-	point = 'CENTER',
-	x = 0,
-	y = 0,
-}
 
 local LEM = LibStub('LibEditMode')
 LEM:AddFrame(button, onPositionChanged, defaultPosition)
