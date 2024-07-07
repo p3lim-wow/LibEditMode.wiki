@@ -11,9 +11,6 @@ externals:
   libs/LibStub: # required dependency
     url: https://repos.curseforge.com/wow/libstub/trunk
     tag: 1.0
-  libs/LibDropDown:
-    url: https://github.com/p3lim-wow/LibDropDown
-    tag: latest
   libs/LibEditMode:
     url: https://github.com/p3lim-wow/LibEditMode
     tag: latest
@@ -31,11 +28,10 @@ In order for the library to load, it must be loaded from the addon.
 Here's an example TOC file:
 
 ```
-## Interface: 100000
+## Interface: 110000
 ## Title: MyAddOn
 
 libs\LibStub\LibStub.lua
-libs\LibDropDown\embed.xml
 libs\LibEditMode\embed.xml
 
 ...
