@@ -23,12 +23,30 @@ Register extra settings that will be displayed in a dialog attached to the frame
 
 ***
 
+### LibEditMode:AddSystemSettings(_systemID, settings_)
+
+Register extra settings that will be displayed in an extension attached to the dialog in the Edit Mode.
+
+* `systemID`: the ID of a system registered with the Edit Mode. See `Enum.EditModeSystem`.
+* `settings`: table containing [SettingObject](Types#settingobject) entries _(table, number indexed)_
+
+***
+
 ### LibEditMode:AddFrameSettingsButton(_frame, data_)
 
 Register extra buttons that will be displayed in a dialog attached to the frame in the Edit Mode.
 
 * `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default)
 * `data`: table containing [ButtonObject](Types#buttonobject) entries _(table, number indexed)_
+
+***
+
+### LibEditMode:AddSystemSettingsButtons(_systemID, buttons_)
+
+Register extra buttons that will be displayed in a dialog attached to the frame in the Edit Mode.
+
+* `systemID`: the ID of a system registered with the Edit Mode. See `Enum.EditModeSystem`.
+* `buttons`: table containing [ButtonObject](Types#buttonobject) entries _(table, number indexed)_
 
 ***
 
