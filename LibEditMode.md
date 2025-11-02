@@ -5,6 +5,7 @@ Register a frame to be controlled by the Edit Mode.
 * `frame`: frame widget to be controlled
 * `callback`: callback that triggers whenever the frame has been repositioned
 * `default`: table containing the default position of the frame
+* `name`: name of the system, if nil, the frame's name will be used
 
 The `default` table must contain the following entries:
 
