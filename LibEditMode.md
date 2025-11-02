@@ -32,12 +32,12 @@ Register extra settings that will be displayed in an extension attached to the d
 
 ***
 
-### LibEditMode:AddFrameSettingsButton(_frame, data_)
+### LibEditMode:AddFrameSettingsButtons(_frame, buttons_)
 
 Register extra buttons that will be displayed in a dialog attached to the frame in the Edit Mode.
 
 * `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default)
-* `data`: table containing [ButtonObject](Types#buttonobject) entries _(table, number indexed)_
+* `buttons`: table containing [ButtonObject](Types#buttonobject) entries _(table, number indexed)_
 
 ***
 
