@@ -1,4 +1,4 @@
-### LibEditMode:AddFrame(_frame, callback, default_)
+### LibEditMode:AddFrame(_frame, callback, default_) ![](https://img.shields.io/badge/function-blue)
 
 Register a frame to be controlled by the Edit Mode.
 
@@ -14,7 +14,7 @@ The `default` table must contain the following entries:
 
 ***
 
-### LibEditMode:AddFrameSettings(_frame, settings_)
+### LibEditMode:AddFrameSettings(_frame, settings_) ![](https://img.shields.io/badge/function-blue)
 
 Register extra settings that will be displayed in a dialog attached to the frame in the Edit Mode.
 
@@ -23,7 +23,7 @@ Register extra settings that will be displayed in a dialog attached to the frame
 
 ***
 
-### LibEditMode:AddFrameSettingsButton(_frame, data_)
+### LibEditMode:AddFrameSettingsButton(_frame, data_) ![](https://img.shields.io/badge/function-blue)
 
 
 > Deprecated. Please use [`LibEditMode:AddFrameSettingsButtons(frame, buttons)`](#libeditmodeaddframesettingsbuttonsframe-buttons) instead.
@@ -35,7 +35,7 @@ Register extra button that will be displayed in a dialog attached to the frame i
 
 ***
 
-### LibEditMode:AddFrameSettingsButtons(_frame, buttons_)
+### LibEditMode:AddFrameSettingsButtons(_frame, buttons_) ![](https://img.shields.io/badge/function-blue)
 
 Register extra buttons that will be displayed in a dialog attached to the frame in the Edit Mode.
 
@@ -44,7 +44,7 @@ Register extra buttons that will be displayed in a dialog attached to the frame 
 
 ***
 
-### LibEditMode:AddSystemSettings(_systemID, settings_)
+### LibEditMode:AddSystemSettings(_systemID, settings_) ![](https://img.shields.io/badge/function-blue)
 
 Register extra settings for a Blizzard system, it will be displayed in an dialog attached to the system's dialog in the Edit Mode.
 
@@ -53,7 +53,7 @@ Register extra settings for a Blizzard system, it will be displayed in an dialog
 
 ***
 
-### LibEditMode:AddSystemSettingsButtons(_systemID, buttons_)
+### LibEditMode:AddSystemSettingsButtons(_systemID, buttons_) ![](https://img.shields.io/badge/function-blue)
 
 Register extra buttons for a Blizzard system, it will be displayed in a dialog attached to the system's dialog in the Edit Mode.
 
@@ -62,7 +62,7 @@ Register extra buttons for a Blizzard system, it will be displayed in a dialog a
 
 ***
 
-### LibEditMode:RegisterCallback(_event, callback_)
+### LibEditMode:RegisterCallback(_event, callback_) ![](https://img.shields.io/badge/function-blue)
 
 Register extra callbacks whenever an event within the Edit Mode triggers.
 
@@ -79,7 +79,7 @@ Possible events:
 
 ***
 
-### LibEditMode:GetActiveLayoutName()
+### LibEditMode:GetActiveLayoutName() ![](https://img.shields.io/badge/function-blue)
 
 Returns the active Edit Mode layout name.
 
@@ -88,13 +88,13 @@ Data will be available for the ["layout" callback](#libeditmoderegistercallbacke
 
 ***
 
-### LibEditMode:IsInEditMode()
+### LibEditMode:IsInEditMode() ![](https://img.shields.io/badge/function-blue)
 
 Returns whether the Edit Mode is currently active.
 
 ***
 
-### LibEditMode:GetFrameDefaultPosition(_frame_)
+### LibEditMode:GetFrameDefaultPosition(_frame_) ![](https://img.shields.io/badge/function-blue)
 
 Returns the default position table registered with the frame.
 

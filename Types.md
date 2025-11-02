@@ -1,5 +1,5 @@
 
-## SettingObject
+## SettingObject ![](https://img.shields.io/badge/object-teal)
 
 Table containing the following entries:
 
@@ -16,7 +16,7 @@ Table containing the following entries:
 
 Depending on the setting type there are additional required and optional entries:
 
-### Dropdown
+### Dropdown ![](https://img.shields.io/badge/object-teal)
 
 | key       | value                                                                                                                 | type     | required |
 |:----------|:----------------------------------------------------------------------------------------------------------------------|:---------|:---------|
@@ -29,7 +29,7 @@ Depending on the setting type there are additional required and optional entries
 - `generator` signature is `(dropdown, rootDescription, settingObject)` - `settingObject` being the addition to the default arguments.
 - getters and setters are not handled using `generator`, and must be handled by the layout
 
-## DropdownOption
+## DropdownOption ![](https://img.shields.io/badge/object-teal)
 
 Table containing the following entries:
 
@@ -38,7 +38,7 @@ Table containing the following entries:
 | text    | text rendered in the dropdown                                      | string  | yes      |
 | isRadio | turns the dropdown entry into a Radio button, otherwise a Checkbox | boolean | no       |
 
-### Slider
+### Slider ![](https://img.shields.io/badge/object-teal)
 
 | key       | value                             | type     | required | default |
 |:----------|:----------------------------------|:---------|:---------|:--------|
@@ -49,7 +49,7 @@ Table containing the following entries:
 
 - The formatter passes `value` as the sole argument and expects a number value in return.
 
-## ButtonObject
+## ButtonObject ![](https://img.shields.io/badge/object-teal)
 
 Table containing the following entries:
 
@@ -58,7 +58,7 @@ Table containing the following entries:
 | text  | text rendered on the button     | string   | yes      |
 | click | callback when button is clicked | function | yes      |
 
-## SettingType
+## SettingType ![](https://img.shields.io/badge/object-teal)
 Table containing available setting types.
 
 One of:
