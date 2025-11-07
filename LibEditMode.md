@@ -76,7 +76,20 @@ Possible events:
 * `exit`: triggered when the Edit Mode is exited
 * `layout`: triggered when the Edit Mode layout is changed (which also occurs at login)
     * signature:
+        * `layoutName`: name of the layout
+        * `layoutIndex`: index of the layout
+* `create`: triggered when a Edit Mode layout has been created
+    * signature:
         * `layoutName`: name of the new layout
+        * `layoutIndex`: index of the layout
+* `rename`: triggered when a Edit Mode layout has been renamed
+    * signature:
+        * `oldLayoutName`: name of the layout that got renamed
+        * `newLayoutName`: new name of the layout
+        * `layoutIndex`: index of the layout
+* `delete`: triggered when a Edit Mode layout has been deleted
+    * signature:
+        *`layoutName`: name of the layout that got deleted
 
 ***
 
