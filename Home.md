@@ -28,7 +28,6 @@ local function onPositionChanged(frame, layoutName, point, x, y)
 end
 
 local LEM = LibStub('LibEditMode')
-LEM:AddFrame(button, onPositionChanged, defaultPosition)
 
 -- additional (anonymous) callbacks
 LEM:RegisterCallback('enter', function()
@@ -50,6 +49,8 @@ LEM:RegisterCallback('layout', function(layoutName)
 	button:ClearAllPoints()
 	button:SetPoint(MyButtonDB[layoutName].point, MyButtonDB[layoutName].x, MyButtonDB[layoutName].y)
 end)
+
+LEM:AddFrame(button, onPositionChanged, defaultPosition)
 ```
 
 #### Adding extra settings for a button:
