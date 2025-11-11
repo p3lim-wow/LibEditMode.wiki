@@ -93,6 +93,15 @@ Possible events:
 
 ***
 
+### LibEditMode:GetActiveLayout() ![](https://img.shields.io/badge/function-blue)
+
+Returns the active Edit Mode layout.
+
+This will not return valid data until after the layout has been loaded from the server.  
+Data will be available for the ["layout" callback](#libeditmoderegistercallbackevent-callback).
+
+***
+
 ### LibEditMode:GetActiveLayoutName() ![](https://img.shields.io/badge/function-blue)
 
 Returns the active Edit Mode layout name.
