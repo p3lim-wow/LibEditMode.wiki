@@ -19,8 +19,26 @@ The `default` table must contain the following entries:
 
 Register extra settings that will be displayed in a dialog attached to the frame in the Edit Mode.
 
-* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default)
+* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-)
 * `settings`: table containing [SettingObject](Types#settingobject) entries _(table, number indexed)_
+
+***
+
+### LibEditMode:EnableFrameSetting(_frame, settingName_) ![](https://img.shields.io/badge/function-blue)
+
+Enables a setting on a frame.
+
+* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-)
+* `settingName`: a setting already registered with [AddFrameSettings](#libeditmodeaddframesettingsframe-settings-)
+
+***
+
+### LibEditMode:DisableFrameSetting(_frame, settingName_) ![](https://img.shields.io/badge/function-blue)
+
+Disables a setting on a frame.
+
+* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-)
+* `settingName`: a setting already registered with [AddFrameSettings](#libeditmodeaddframesettingsframe-settings-)
 
 ***
 
@@ -31,7 +49,7 @@ Register extra settings that will be displayed in a dialog attached to the frame
 
 Register extra button that will be displayed in a dialog attached to the frame in the Edit Mode.
 
-* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default)
+* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-)
 * `data`: [ButtonObject](Types#buttonobject) _(table)_
 
 ***
@@ -40,7 +58,7 @@ Register extra button that will be displayed in a dialog attached to the frame i
 
 Register extra buttons that will be displayed in a dialog attached to the frame in the Edit Mode.
 
-* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default)
+* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-)
 * `buttons`: table containing [ButtonObject](Types#buttonobject) entries _(table, number indexed)_
 
 ***
@@ -51,6 +69,24 @@ Register extra settings for a Blizzard system, it will be displayed in an dialog
 
 * `systemID`: the ID of a system registered with the Edit Mode. See `Enum.EditModeSystem`.
 * `settings`: table containing [SettingObject](Types#settingobject) entries _(table, number indexed)_
+
+***
+
+### LibEditMode:EnableSystemSetting(_systemID, settingName_) ![](https://img.shields.io/badge/function-blue)
+
+Enables a setting on a frame.
+
+* `systemID`: the ID of a system registered with the Edit Mode. See `Enum.EditModeSystem`.
+* `settingName`: a setting already registered with [AddSystemSettings](#libeditmodeaddsystemsettingssystemid-settings-)
+
+***
+
+### LibEditMode:DisableSystemSetting(_systemID, settingName_) ![](https://img.shields.io/badge/function-blue)
+
+Disables a setting on a frame.
+
+* `systemID`: the ID of a system registered with the Edit Mode. See `Enum.EditModeSystem`.
+* `settingName`: a setting already registered with [AddSystemSettings](#libeditmodeaddsystemsettingssystemid-settings-)
 
 ***
 
@@ -125,4 +161,4 @@ Returns the default position table registered with the frame.
 
 Returns:
 
-* `defaultPosition`: table registered with the frame in [AddFrame](#libeditmodeaddframeframe-callback-default) _(table)_
+* `defaultPosition`: table registered with the frame in [AddFrame](#libeditmodeaddframeframe-callback-default-) _(table)_
