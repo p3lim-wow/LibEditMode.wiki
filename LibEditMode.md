@@ -63,6 +63,12 @@ Register extra buttons that will be displayed in a dialog attached to the frame 
 
 ***
 
+### LibEditMode:RefreshFrameSettings(_frame_) ![](https://img.shields.io/badge/function-blue)
+
+Refresh the dialog attached to the frame.
+
+***
+
 ### LibEditMode:AddSystemSettings(_systemID, settings_) ![](https://img.shields.io/badge/function-blue)
 
 Register extra settings for a Blizzard system, it will be displayed in an dialog attached to the system's dialog in the Edit Mode.
