@@ -50,6 +50,8 @@ LEM:RegisterCallback('layout', function(layoutName)
 	button:SetPoint(MyButtonDB[layoutName].point, MyButtonDB[layoutName].x, MyButtonDB[layoutName].y)
 end)
 
+-- NOTE: it is _highly_ adviced to use and support all the callbacks!
+
 LEM:AddFrame(button, onPositionChanged, defaultPosition)
 ```
 
