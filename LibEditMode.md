@@ -69,39 +69,43 @@ Refresh the dialog attached to the frame.
 
 ***
 
-### LibEditMode:AddSystemSettings(_systemID, settings_) ![](https://img.shields.io/badge/function-blue)
+### LibEditMode:AddSystemSettings(_systemID, settings[, subSystemID]_) ![](https://img.shields.io/badge/function-blue)
 
 Register extra settings for a Blizzard system, it will be displayed in an dialog attached to the system's dialog in the Edit Mode.
 
-* `systemID`: the ID of a system registered with the Edit Mode. See `Enum.EditModeSystem`.
+* `systemID`: the ID of a system registered with the Edit Mode. See [`Enum.EditModeSystem`](https://warcraft.wiki.gg/wiki/EDIT_MODE_LAYOUTS_UPDATED).
 * `settings`: table containing [SettingObject](Types#settingobject) entries _(table, number indexed)_
+* `subSystemID`: optional ID of a subsystem of a system registered with the Edit Mode. See [`Enum.EditMode...SystemIndices`](https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/EditModeManagerConstantsDocumentation.lua).
 
 ***
 
-### LibEditMode:EnableSystemSetting(_systemID, settingName_) ![](https://img.shields.io/badge/function-blue)
+### LibEditMode:EnableSystemSetting(_systemID, settingName[, subSystemID]_) ![](https://img.shields.io/badge/function-blue)
 
 Enables a setting on a frame.
 
-* `systemID`: the ID of a system registered with the Edit Mode. See `Enum.EditModeSystem`.
+* `systemID`: the ID of a system registered with the Edit Mode. See [`Enum.EditModeSystem`](https://warcraft.wiki.gg/wiki/EDIT_MODE_LAYOUTS_UPDATED).
 * `settingName`: a setting already registered with [AddSystemSettings](#libeditmodeaddsystemsettingssystemid-settings-)
+* `subSystemID`: optional ID of a subsystem of a system registered with the Edit Mode. See [`Enum.EditMode...SystemIndices`](https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/EditModeManagerConstantsDocumentation.lua).
 
 ***
 
-### LibEditMode:DisableSystemSetting(_systemID, settingName_) ![](https://img.shields.io/badge/function-blue)
+### LibEditMode:DisableSystemSetting(_systemID, settingName[, subSystemID]_) ![](https://img.shields.io/badge/function-blue)
 
 Disables a setting on a frame.
 
-* `systemID`: the ID of a system registered with the Edit Mode. See `Enum.EditModeSystem`.
+* `systemID`: the ID of a system registered with the Edit Mode. See [`Enum.EditModeSystem`](https://warcraft.wiki.gg/wiki/EDIT_MODE_LAYOUTS_UPDATED).
 * `settingName`: a setting already registered with [AddSystemSettings](#libeditmodeaddsystemsettingssystemid-settings-)
+* `subSystemID`: optional ID of a subsystem of a system registered with the Edit Mode. See [`Enum.EditMode...SystemIndices`](https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/EditModeManagerConstantsDocumentation.lua).
 
 ***
 
-### LibEditMode:AddSystemSettingsButtons(_systemID, buttons_) ![](https://img.shields.io/badge/function-blue)
+### LibEditMode:AddSystemSettingsButtons(_systemID, buttons[, subSystemID]_) ![](https://img.shields.io/badge/function-blue)
 
 Register extra buttons for a Blizzard system, it will be displayed in a dialog attached to the system's dialog in the Edit Mode.
 
-* `systemID`: the ID of a system registered with the Edit Mode. See `Enum.EditModeSystem`.
+* `systemID`: the ID of a system registered with the Edit Mode. See [`Enum.EditModeSystem`](https://warcraft.wiki.gg/wiki/EDIT_MODE_LAYOUTS_UPDATED).
 * `buttons`: table containing [ButtonObject](Types#buttonobject) entries _(table, number indexed)_
+* `subSystemID`: optional ID of a subsystem of a system registered with the Edit Mode. See [`Enum.EditMode...SystemIndices`](https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/EditModeManagerConstantsDocumentation.lua).
 
 ***
 
@@ -124,6 +128,7 @@ Possible events:
     * signature:
         * `layoutName`: name of the new layout
         * `layoutIndex`: index of the layout
+        * `sourceLayoutName`: name of the layout it was copied from, if it was copied
 * `rename`: triggered when a Edit Mode layout has been renamed
     * signature:
         * `oldLayoutName`: name of the layout that got renamed
@@ -131,7 +136,15 @@ Possible events:
         * `layoutIndex`: index of the layout
 * `delete`: triggered when a Edit Mode layout has been deleted
     * signature:
-        *`layoutName`: name of the layout that got deleted
+        * `layoutName`: name of the layout that got deleted
+
+Example:
+
+```lua
+LibEditMode:RegisterCallback('rename', function(oldLayoutName, newLayoutName, layoutIndex)
+    -- do something
+end)
+```
 
 ***
 
