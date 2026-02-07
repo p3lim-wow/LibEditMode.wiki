@@ -27,8 +27,6 @@ local function onPositionChanged(frame, layoutName, point, x, y)
 	MyButtonDB[layoutName].y = y
 end
 
-local LEM = LibStub('LibEditMode')
-
 -- additional (anonymous) callbacks
 LEM:RegisterCallback('enter', function()
 	-- from here you can show your button if it was hidden
