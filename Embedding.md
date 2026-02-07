@@ -33,7 +33,7 @@ Here's an example TOC file:
 
 # include this if you want to use the namespaced mode
 libs\LibEditMode\namespaced.lua
-
+# OR
 # use LibStub if you don't want to use the embedded mode
 libs\LibStub\LibStub.lua
 
