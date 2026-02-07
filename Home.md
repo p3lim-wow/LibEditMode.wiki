@@ -20,6 +20,7 @@ This is a little more wasteful, but it's the **recommended** way in order to avo
 ## Interface: 120000, 120001
 ## Title: MyAddOn
 
+# IMPORTANT: namespaced.lua must be loaded FIRST
 libs\LibEditMode\namespaced.lua
 libs\LibEditMode\embed.xml
 
@@ -30,7 +31,6 @@ MyAddon.lua
 local _, ns = ...
 local LibEditMode = ns.LibEditMode
 ```
-NOTE: the file `namespaced.lua` must be loaded FIRST! See the [embedding](https://github.com/p3lim-wow/LibEditMode/wiki/Embedding) documentation.
 
 ### Method 2: LibStub
 
