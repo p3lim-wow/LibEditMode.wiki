@@ -28,13 +28,13 @@ local function onPositionChanged(frame, layoutName, point, x, y)
 end
 
 -- additional (anonymous) callbacks
-LEM:RegisterCallback('enter', function()
+LibEditMode:RegisterCallback('enter', function()
 	-- from here you can show your button if it was hidden
 end)
-LEM:RegisterCallback('exit', function()
+LibEditMode:RegisterCallback('exit', function()
 	-- from here you can hide your button if it's supposed to be hidden
 end)
-LEM:RegisterCallback('layout', function(layoutName)
+LibEditMode:RegisterCallback('layout', function(layoutName)
 	-- this will be called every time the Edit Mode layout is changed (which also happens at login),
 	-- use it to load the saved button position from savedvariables and position it
 	if not MyButtonDB then
@@ -50,12 +50,12 @@ end)
 
 -- NOTE: it is _highly_ adviced to use and support all the callbacks!
 
-LEM:AddFrame(button, onPositionChanged, defaultPosition)
+LibEditMode:AddFrame(button, onPositionChanged, defaultPosition)
 ```
 
 #### Adding extra settings for a button:
 ```Lua
-LEM:AddFrameSettings(button, {
+LibEditMode:AddFrameSettings(button, {
 	{
 		name = 'Button scale',
 		kind = LEM.SettingType.Slider,
