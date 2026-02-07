@@ -8,7 +8,7 @@ Simply plop the this in to your `.pkgmeta` file and you're off to the races!
 
 ```yaml
 externals:
-  libs/LibStub: # required dependency unless namespaced
+  libs/LibStub: # required dependency
     url: https://repos.curseforge.com/wow/libstub/trunk
     tag: 1.0
   libs/LibEditMode:
@@ -31,13 +31,7 @@ Here's an example TOC file:
 ## Interface: 120000, 120001
 ## Title: MyAddOn
 
-# include this if you want to use the namespaced mode
-libs\LibEditMode\namespaced.lua
-# OR
-# use LibStub if you don't want to use the namespaced mode
 libs\LibStub\LibStub.lua
-
-# load LibEditMode
 libs\LibEditMode\embed.xml
 
 # ... the rest of your addon files
