@@ -28,7 +28,7 @@ In order for the library to load, it must be loaded from the addon.
 Here's an example TOC file:
 
 ```bash
-## Interface: 110000
+## Interface: 120000, 120001
 ## Title: MyAddOn
 
 # include this if you want to use the namespaced mode
