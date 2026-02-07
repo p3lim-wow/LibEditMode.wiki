@@ -6,6 +6,28 @@ Please browse the pages in the section to the right to see the available API, mo
 
 Please see the [embedding](https://github.com/p3lim-wow/LibEditMode/wiki/Embedding) page on how to include this library (and its dependencies) with your addon.
 
+### Loading
+
+There are two ways to load and use LibEditMode:
+
+##### Namespace
+
+This is a little more wasteful, but it's the recommended way in order to avoid potential collisions with other addons also using LibEditMode but a different version.
+
+```lua
+local _, ns = ...
+local LibEditMode = ns.LibEditMode
+```
+NOTE: the file `namespaced.lua` must be loaded FIRST! See the [embedding](https://github.com/p3lim-wow/LibEditMode/wiki/Embedding) documentation.
+
+##### LibStub
+
+This is a bit more efficient as multiple addons can use the same library and it'd only load once, but is possibly prone to collisions with older versions.
+
+```lua
+local LibEditMode = LibStub("LibEditMode")
+```
+
 #### Example with a button:
 ```Lua
 local button = CreateFrame('Button', 'MyButton', UIParent)
