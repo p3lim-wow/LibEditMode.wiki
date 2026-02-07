@@ -9,33 +9,6 @@ Please see the [embedding](https://github.com/p3lim-wow/LibEditMode/wiki/Embeddi
 
 ## Loading
 
-There are two ways to load and use LibEditMode:
-
-### Method 1: Namespace
-
-This is a little more wasteful, but it's the **recommended** way in order to avoid potential collisions with other addons also using LibEditMode but a different version.
-
-`MyAddon.toc`:
-```bash
-## Interface: 120000, 120001
-## Title: MyAddOn
-
-# IMPORTANT: namespaced.lua must be loaded FIRST
-libs\LibEditMode\namespaced.lua
-libs\LibEditMode\embed.xml
-
-MyAddon.lua
-```
-`MyAddon.lua`:
-```lua
-local _, ns = ...
-local LibEditMode = ns.LibEditMode
-```
-
-### Method 2: LibStub
-
-This is a bit more efficient as multiple addons can use the same library and it'd only load once, but is possibly prone to collisions with older versions.
-
 `MyAddon.toc`:
 ```bash
 ## Interface: 120000, 120001
