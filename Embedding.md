@@ -27,12 +27,18 @@ Either by using [gitmodules](https://www.git-scm.com/docs/gitmodules), [subtrees
 In order for the library to load, it must be loaded from the addon.  
 Here's an example TOC file:
 
-```
+```bash
 ## Interface: 110000
 ## Title: MyAddOn
 
+# include this if you want to use the namespaced mode
+libs\LibEditMode\namespaced.lua
+
+# use LibStub if you don't want to use the embedded mode
 libs\LibStub\LibStub.lua
+
+# load LibEditMode
 libs\LibEditMode\embed.xml
 
-...
+# ... the rest of your addon files
 ```
