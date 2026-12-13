@@ -1,11 +1,11 @@
-### LibEditMode:AddFrame(_frame, callback, default_) ![](https://img.shields.io/badge/function-blue)
+### LibEditMode:AddFrame(_frame, callback, default[, name]_) ![](https://img.shields.io/badge/function-blue)
 
 Register a frame to be controlled by the Edit Mode.
 
 * `frame`: frame widget to be controlled
 * `callback`: callback that triggers whenever the frame has been repositioned
 * `default`: table containing the default position of the frame
-* `name`: name of the system, if nil, the frame's name will be used
+* `name`: optional name of the system, defaults to the frame's `editModeName` field or its global name _(string)_
 
 The `default` table must contain the following entries:
 
@@ -13,13 +13,19 @@ The `default` table must contain the following entries:
 * `x`: horizontal offset from the anchor point _(number)_
 * `y`: vertical offset from the anchor point _(number)_
 
+The `default` table can optionally contain the following entries:
+
+* `precision`: number of decimal places the `x` and `y` offsets are rounded to whenever the frame is moved, defaults to `0` (whole numbers) _(number)_
+
+Rounding only applies to the offsets, so an offset of whole numbers is only pixel perfect if the anchor points of both the frame and its parent also align with the pixel grid. For true pixel alignment on retail, use `SetRoundLayoutToNearestPixel` on the frame.
+
 ***
 
 ### LibEditMode:AddFrameSettings(_frame, settings_) ![](https://img.shields.io/badge/function-blue)
 
 Register extra settings that will be displayed in a dialog attached to the frame in the Edit Mode.
 
-* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-)
+* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-name-)
 * `settings`: table containing [SettingObject](Types#settingobject) entries _(table, number indexed)_
 
 ***
@@ -28,8 +34,12 @@ Register extra settings that will be displayed in a dialog attached to the frame
 
 Enables a setting on a frame.
 
-* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-)
+* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-name-)
 * `settingName`: a setting already registered with [AddFrameSettings](#libeditmodeaddframesettingsframe-settings-)
+
+Only the visibility and enabled state of the settings are refreshed, use [RefreshFrameSettings](#libeditmoderefreshframesettingsframe-settings-) to also refresh their values.
+
+This replaces the setting's `disabled` field, including a `disabled` function.
 
 ***
 
@@ -37,8 +47,12 @@ Enables a setting on a frame.
 
 Disables a setting on a frame.
 
-* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-)
+* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-name-)
 * `settingName`: a setting already registered with [AddFrameSettings](#libeditmodeaddframesettingsframe-settings-)
+
+Only the visibility and enabled state of the settings are refreshed, use [RefreshFrameSettings](#libeditmoderefreshframesettingsframe-settings-) to also refresh their values.
+
+This replaces the setting's `disabled` field, including a `disabled` function.
 
 ***
 
@@ -49,7 +63,7 @@ Disables a setting on a frame.
 
 Register extra button that will be displayed in a dialog attached to the frame in the Edit Mode.
 
-* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-)
+* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-name-)
 * `data`: [ButtonObject](Types#buttonobject) _(table)_
 
 ***
@@ -58,14 +72,20 @@ Register extra button that will be displayed in a dialog attached to the frame i
 
 Register extra buttons that will be displayed in a dialog attached to the frame in the Edit Mode.
 
-* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-)
+* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-name-)
 * `buttons`: table containing [ButtonObject](Types#buttonobject) entries _(table, number indexed)_
 
 ***
 
-### LibEditMode:RefreshFrameSettings(_frame_) ![](https://img.shields.io/badge/function-blue)
+### LibEditMode:RefreshFrameSettings(_frame[, settings]_) ![](https://img.shields.io/badge/function-blue)
 
 Refresh the dialog attached to the frame.
+
+* `frame`: frame widget already registered with [AddFrame](#libeditmodeaddframeframe-callback-default-name-)
+* `settings`: optional table containing settings already registered with [AddFrameSettings](#libeditmodeaddframesettingsframe-settings-) _(table, number indexed)_
+
+If `settings` is provided, the values of those settings are refreshed, along with the visibility and enabled state of all settings. An empty table does nothing.  
+If `settings` is omitted, the whole dialog is rebuilt, e.g. after replacing the settings with [AddFrameSettings](#libeditmodeaddframesettingsframe-settings-).
 
 ***
 
@@ -81,21 +101,42 @@ Register extra settings for a Blizzard system, it will be displayed in an dialog
 
 ### LibEditMode:EnableSystemSetting(_systemID, settingName[, subSystemID]_) ![](https://img.shields.io/badge/function-blue)
 
-Enables a setting on a frame.
+Enables a setting on a system.
 
 * `systemID`: the ID of a system registered with the Edit Mode. See [`Enum.EditModeSystem`](https://warcraft.wiki.gg/wiki/EDIT_MODE_LAYOUTS_UPDATED).
-* `settingName`: a setting already registered with [AddSystemSettings](#libeditmodeaddsystemsettingssystemid-settings-)
+* `settingName`: a setting already registered with [AddSystemSettings](#libeditmodeaddsystemsettingssystemid-settings-subsystemid-)
 * `subSystemID`: optional ID of a subsystem of a system registered with the Edit Mode. See [`Enum.EditMode...SystemIndices`](https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/EditModeManagerConstantsDocumentation.lua).
+
+Only the visibility and enabled state of the settings are refreshed, use [RefreshSystemSettings](#libeditmoderefreshsystemsettingssystemid-settings-subsystemid-) to also refresh their values.
+
+This replaces the setting's `disabled` field, including a `disabled` function.
 
 ***
 
 ### LibEditMode:DisableSystemSetting(_systemID, settingName[, subSystemID]_) ![](https://img.shields.io/badge/function-blue)
 
-Disables a setting on a frame.
+Disables a setting on a system.
 
 * `systemID`: the ID of a system registered with the Edit Mode. See [`Enum.EditModeSystem`](https://warcraft.wiki.gg/wiki/EDIT_MODE_LAYOUTS_UPDATED).
-* `settingName`: a setting already registered with [AddSystemSettings](#libeditmodeaddsystemsettingssystemid-settings-)
+* `settingName`: a setting already registered with [AddSystemSettings](#libeditmodeaddsystemsettingssystemid-settings-subsystemid-)
 * `subSystemID`: optional ID of a subsystem of a system registered with the Edit Mode. See [`Enum.EditMode...SystemIndices`](https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/EditModeManagerConstantsDocumentation.lua).
+
+Only the visibility and enabled state of the settings are refreshed, use [RefreshSystemSettings](#libeditmoderefreshsystemsettingssystemid-settings-subsystemid-) to also refresh their values.
+
+This replaces the setting's `disabled` field, including a `disabled` function.
+
+***
+
+### LibEditMode:RefreshSystemSettings(_systemID[, settings][, subSystemID]_) ![](https://img.shields.io/badge/function-blue)
+
+Refresh the dialog attached to the system's dialog.
+
+* `systemID`: the ID of a system registered with the Edit Mode. See [`Enum.EditModeSystem`](https://warcraft.wiki.gg/wiki/EDIT_MODE_LAYOUTS_UPDATED).
+* `settings`: optional table containing settings already registered with [AddSystemSettings](#libeditmodeaddsystemsettingssystemid-settings-subsystemid-) _(table, number indexed)_
+* `subSystemID`: optional ID of a subsystem of a system registered with the Edit Mode. See [`Enum.EditMode...SystemIndices`](https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/EditModeManagerConstantsDocumentation.lua).
+
+If `settings` is provided, the values of those settings are refreshed, along with the visibility and enabled state of all settings. An empty table does nothing.  
+If `settings` is omitted, the whole dialog is rebuilt, e.g. after adding more settings with [AddSystemSettings](#libeditmodeaddsystemsettingssystemid-settings-subsystemid-).
 
 ***
 
@@ -153,7 +194,7 @@ end)
 Returns the active Edit Mode layout.
 
 This will not return valid data until after the layout has been loaded from the server.  
-Data will be available for the ["layout" callback](#libeditmoderegistercallbackevent-callback).
+Data will be available for the ["layout" callback](#libeditmoderegistercallbackevent-callback-).
 
 ***
 
@@ -162,7 +203,7 @@ Data will be available for the ["layout" callback](#libeditmoderegistercallbacke
 Returns the active Edit Mode layout name.
 
 This will not return valid data until after the layout has been loaded from the server.  
-Data will be available for the ["layout" callback](#libeditmoderegistercallbackevent-callback).
+Data will be available for the ["layout" callback](#libeditmoderegistercallbackevent-callback-).
 
 ***
 
@@ -180,4 +221,4 @@ Returns the default position table registered with the frame.
 
 Returns:
 
-* `defaultPosition`: table registered with the frame in [AddFrame](#libeditmodeaddframeframe-callback-default-) _(table)_
+* `defaultPosition`: table registered with the frame in [AddFrame](#libeditmodeaddframeframe-callback-default-name-) _(table)_
